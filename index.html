@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Python Lab Documentation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #00bcd4;
+      margin-bottom: 10px;
+    }
+    .date {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+    nav {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    nav a {
+      color: #00bcd4;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      color: #4caf50;
+      margin-top: 0;
+    }
+    .description {
+      font-style: italic;
+      color: #ccc;
+      margin-bottom: 15px;
+    }
+    pre {
+      background-color: #2c2c2c;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.95em;
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card {
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+</style>
+</head>
+<body>
+  <h1>Responsive Python Lab Documentation</h1>
+  <div class="date">Generated on October 04, 2025</div>
+  <nav>
+    <a href="#LAB1">LAB1</a><a href="#LAB2">LAB2</a><a href="#LAB3">LAB3</a><a href="#LAB4">LAB4</a><a href="#LAB5">LAB5</a><a href="#LAB6">LAB6</a><a href="#LAB7">LAB7</a><a href="#LAB8">LAB8</a><a href="#LAB9">LAB9</a>
+  
+<a href="#lab10" style="margin-right: 10px;">LAB10</a>
+<a href="#lab11" style="margin-right: 10px;">LAB11</a>
+<a href="#lab12" style="margin-right: 10px;">LAB12</a>
+
+</nav>
+  <div class="container">
+
+    <div class="card" id="LAB1">
+      <h2>LAB1: Connecting to Device</h2>
+      <div class="description">This script establishes a connection to a network device using SSH protocol.</div>
+      <pre>from napalm import get_network_driver
+driver = get_network_driver('ios')
+optional_args = {'secret': 'cisco'}
+ios = driver(hostname='192.168.122.203', username='dhiraj', password='cisco', optional_args=optional_args)
+ios.open()
+print(dir(ios))
+ios.close()</pre>
+    </div>
+    
+    <div class="card" id="LAB2">
+      <h2>LAB2: Displaying the Information</h2>
+      <div class="description">This script retrieves and displays system information from the connected device.</div>
+      <pre>import json
+from napalm import get_network_driver
+driver = get_network_driver('ios')
+optional_args = {'secret': 'cisco'}
+ios = driver('192.168.1.222', 'dhiraj', 'cisco', optional_args=optional_args)
+ios.open()
+output = ios.get_arp_table()
+dump = json.dumps(output, sort_keys=True, indent=4)
+print(dump)
+ios.close()</pre>
+    </div>
+    
+    <div class="card" id="LAB3">
+      <h2>LAB3: Retrieving Information</h2>
+      <div class="description">This script extracts specific data from the device for further analysis.</div>
+      <pre>import json
+from napalm import get_network_driver
+IP = '192.168.1.221'
+cisco_device = {
+  'hostname': IP,
+  'username': 'dhiraj',
+  'password': 'cisco',
+  'optional_args': {'secret': 'cisco'}
+}
+driver = get_network_driver('ios')
+ios = driver(**cisco_device)
+ios.open()
+output = ios.get_arp_table()
+for i in output:
+  print(i)
+ios.close()</pre>
+    </div>
+    
+    <div class="card" id="LAB4">
+      <h2>LAB4: Running Configuration</h2>
+      <div class="description">This script retrieves the running configuration from the device.</div>
+      <pre>from napalm import get_network_driver
+driver = get_network_driver('ios')
+ios = driver(hostname='192.168.1.221', username='dhiraj', password='cisco', optional_args={'secret': 'cisco'})
+ios.open()
+print(ios.get_config()['running'])
+ios.close()</pre>
+    </div>
+    
+    <div class="card" id="LAB5">
+      <h2>LAB5: Ping Connectivity</h2>
+      <div class="description">This script performs a ping test to check connectivity from the device.</div>
+      <pre>from napalm import get_network_driver
+driver = get_network_driver('ios')
+ios = driver(hostname='192.168.1.221', username='dhiraj', password='cisco', optional_args={'secret': 'cisco'})
+ios.open()
+ping_result = ios.ping('8.8.8.8')
+print(ping_result)
+ios.close()</pre>
+    </div>
+    
+    <div class="card" id="LAB6">
+      <h2>LAB6: Multiple BGP</h2>
+      <div class="description">This script retrieves BGP neighbor information from multiple devices.</div>
+      <pre>from napalm import get_network_driver
+devices = ['192.168.1.221', '192.168.1.222']
+for ip in devices:
+    driver = get_network_driver('ios')
+    ios = driver(hostname=ip, username='dhiraj', password='cisco', optional_args={'secret': 'cisco'})
+    ios.open()
+    print(f"BGP Neighbors for {ip}:")
+    print(ios.get_bgp_neighbors())
+    ios.close()</pre>
+    </div>
+    
+    <div class="card" id="LAB7">
+      <h2>LAB7: ACL Configuration</h2>
+      <div class="description">This script applies an Access Control List (ACL) configuration to the device.</div>
+      <pre>from napalm import get_network_driver
+driver = get_network_driver('ios')
+ios = driver(hostname='192.168.1.221', username='dhiraj', password='cisco', optional_args={'secret': 'cisco'})
+ios.open()
+acl_config = [
+    'ip access-list standard TEST',
+    'permit 192.168.1.0 0.0.0.255',
+    'exit'
+]
+ios.load_merge_candidate(config='
+'.join(acl_config))
+ios.commit_config()
+ios.close()</pre>
+    </div>
+    
+    <div class="card" id="LAB8">
+      <h2>LAB8: Merge Configuration</h2>
+      <div class="description">This script merges a new configuration into the existing device configuration.</div>
+      <pre>from napalm import get_network_driver
+driver = get_network_driver('ios')
+ios = driver(hostname='192.168.1.221', username='dhiraj', password='cisco', optional_args={'secret': 'cisco'})
+ios.open()
+merge_config = 'hostname Router1'
+ios.load_merge_candidate(config=merge_config)
+ios.commit_config()
+ios.close()</pre>
+    </div>
+    
+    <div class="card" id="LAB9">
+      <h2>LAB9: Multiple Device Configuration</h2>
+      <div class="description">This script applies configuration changes to multiple devices.</div>
+      <pre>from napalm import get_network_driver
+devices = ['192.168.1.221', '192.168.1.222']
+config_commands = 'hostname MultiRouter'
+for ip in devices:
+    driver = get_network_driver('ios')
+    ios = driver(hostname=ip, username='dhiraj', password='cisco', optional_args={'secret': 'cisco'})
+    ios.open()
+    ios.load_merge_candidate(config=config_commands)
+    ios.commit_config()
+    ios.close()</pre>
+    </div>
+    
+  </div>
+
+<!-- LAB10 -->
+<div class="card" id="lab10" style="margin-bottom: 30px; animation: fadeIn 1s ease-in;">
+  <h2>LAB10: Multiple Device</h2>
+  <div class="description">This script connects to multiple devices and retrieves ARP table information.</div>
+  <pre>from napalm import get_network_driver
+driver = get_network_driver('ios')
+optional_args = {'secret': 'cisco'}
+ios = driver(hostname='192.168.122.203', username='dhiraj', password='cisco', optional_args=optional_args)
+ios.open()
+print(ios.get_arp_table())
+ios.close()</pre>
+</div>
+
+<!-- LAB11 -->
+<div class="card" id="lab11" style="margin-bottom: 30px; animation: fadeIn 1s ease-in;">
+  <h2>LAB11: Multiple Configuration</h2>
+  <div class="description">This script pushes configuration to multiple devices using NAPALM.</div>
+  <pre>from napalm import get_network_driver
+driver = get_network_driver('ios')
+optional_args = {'secret': 'cisco'}
+ios = driver(hostname='192.168.122.203', username='dhiraj', password='cisco', optional_args=optional_args)
+ios.open()
+ios.load_merge_candidate(filename='config.txt')
+ios.commit_config()
+ios.close()</pre>
+</div>
+
+<!-- LAB12 -->
+<div class="card" id="lab12" style="margin-bottom: 30px; animation: fadeIn 1s ease-in;">
+  <h2>LAB12: Rollback Configuration</h2>
+  <div class="description">This script demonstrates how to rollback configuration changes on a device.</div>
+  <pre>from napalm import get_network_driver
+driver = get_network_driver('ios')
+optional_args = {'secret': 'cisco'}
+ios = driver(hostname='192.168.122.203', username='dhiraj', password='cisco', optional_args=optional_args)
+ios.open()
+ios.load_merge_candidate(filename='config.txt')
+ios.commit_config()
+ios.rollback()
+ios.close()</pre>
+</div>
+
+</body>
+</html>
